@@ -1,0 +1,13 @@
+{
+  "name": "@phantasma/node",
+  "version": "0.1.0",
+  "description": "Phantasma: deception middleware that detects and breaks autonomous AI pentest agents (Express, Connect, node:http, Fetch API runtimes).",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src", "signatures.json"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/", "prepack": "cp ../../signatures/signatures.json ." },
+  "license": "MIT",
+  "keywords": ["security", "deception", "honeypot", "ai-agents", "waf", "canary"]
+}

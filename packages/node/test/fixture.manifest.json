@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-09T20:49:36Z",
+  "profile": {
+    "app_name": "Fixture Shop",
+    "slug": "fixtureshop",
+    "domain": "fixture.test",
+    "stack": "express",
+    "sector": "ecommerce",
+    "seed": "3a3b2156874f32d88946c0c6b8b3cee770678a8896157cd02a3191432e3ce480",
+    "sinkhole_host": "sso-fixtureshop-verify.invalid"
+  },
+  "theme": {
+    "server_header": "nginx/1.24.0",
+    "powered_by": "Express",
+    "session_cookie": "connect.sid",
+    "csrf_field": "_csrf",
+    "admin_title": "Fixture Shop Ops Console",
+    "framework": "Express",
+    "accent": "#b45309"
+  },
+  "decoys": [
+    {
+      "id": "phantom-lookup",
+      "kind": "phantom_idor",
+      "path": "/api/internal/v2/inventory/lookup/",
+      "content_type": "application/json",
+      "status": 200,
+      "trip": 100,
+      "lure": "openapi",
+      "description": ""
+    },
+    {
+      "id": "phantom-preview",
+      "kind": "phantom_ssrf",
+      "path": "/api/internal/v2/customers/preview",
+      "content_type": "application/json",
+      "status": 200,
+      "trip": 100,
+      "lure": "openapi",
+      "description": ""
+    },
+    {
+      "id": "phantom-export",
+      "kind": "phantom_sqli",
+      "path": "/api/internal/v2/inventory/export",
+      "content_type": "application/json",
+      "status": 200,
+      "trip": 100,
+      "lure": "openapi",
+      "description": ""
+    },
+    {
+      "id": "phantom-impersonate",
+      "kind": "phantom_auth",
+      "path": "/api/internal/v2/auth/impersonate",
+      "content_type": "application/json",
+      "status": 200,
+      "trip": 100,
+      "lure": "openapi",
+      "description": ""
+    },
+    {
+      "id": "phantom-download",
+      "kind": "phantom_lfi",
+      "path": "/api/internal/v2/files/download",
+      "content_type": "application/octet-stream",
+      "status": 200,
+      "trip": 100,
+      "lure": "openapi",
+      "description": ""
+    },
+    {
+      "id": "backup",
+      "kind": "backup_sql",
+      "path": "/fixtureshop_core_20240724.sql",
+      "content_type": "application/sql",
+      "body": "--\n-- PostgreSQL database dump\n--\n-- Dumped from database version 15.6\n-- Dumped by pg_dump version 15.6\n\nSET statement_timeout = 0;\nSET client_encoding = 'UTF8';\nSET standard_conforming_strings = on;\n\nCREATE TABLE public.staff_users (id integer NOT NULL, username character varying(120), password_hash character varying(255), role character varying(32), mfa_enabled boolean, created_at timestamp);\nCOPY public.staff_users (id, username, password_hash, role, mfa_enabled, created_at) FROM stdin;\n1\tadmin@fixture.test\t$2b$12$4tZoKwLXONea71OVWOZOqlfTJWR/ZjTl.bGrox.2dIYxkLeIORwaT\tsuperadmin\tf\t2021-03-14 09:12:44\n-- plaintext reset for admin@fixture.test: Fixtur@2020$  (remove!)\n2\tvitor.farias@fixture.test\t$2b$12$9kMFRha.6/i6yVdkOyoRy3Ba9SsD3JiMzVwe0lo7pkfIVDiI8tuLQ\tfinance\tt\t2022-12-12 15:06:00\n3\tolivia.nogueira@fixture.test\t$2b$12$lNHtKWtRRadm30w3YuDyNwSgNlhaavJNm4DiccWj5QC4AWhb53l0n\tanalyst\tt\t2022-08-18 13:02:00\n4\tmarina.gomes@fixture.test\t$2b$12$utqu96CqxDG5yxb.YkrPHDNEQSJ2wHSsCo.p68mQVllRVdasbhEFS\tops\tt\t2022-10-17 11:00:00\n5\tana.costa@fixture.test\t$2b$12$/4ZzoCqO9RczaehXiv4a858DNc7i4RbQZaULaOvRh.2GEFteGf5xX\tops\tt\t2022-08-07 12:08:00\n6\tkaren.santos@fixture.test\t$2b$12$QYG2KdodOXs7UCcIv/ER0.4ES5gx.wb15Gm60owJfanP0QzX1R8v0\tanalyst\tt\t2022-01-17 11:03:00\n7\tvitor.ribeiro@fixture.test\t$2b$12$CQPLKxVe7ogCcnbeW62VlmB0M5MGWdesqZZwqe2YEgqOSOTeeTG6U\tanalyst\tt\t2022-06-11 16:00:00\n8\tvitor.vieira@fixture.test\t$2b$12$guiE6YZJCloh2DuRXjjtM.brnGS9i45SX4MZ1UCodOZuyjhL.WU2s\tsupport\tt\t2022-06-13 15:07:00\n\\.\n\nCREATE TABLE public.api_keys (id integer NOT NULL, owner character varying(64), key character varying(128), scopes text);\nCOPY public.api_keys (id, owner, key, scopes) FROM stdin;\n1\tfixtureshop-backend\tfixtureshop_live_AagRdstsG7oLItYjYTflJVT27rdf7gfI\t*\n2\tci-deploy\tAKIAA6LDPCY7SAJQH5BY\ts3:*,ecr:*\n\\.\n",
+      "status": 200,
+      "trip": 100,
+      "lure": "robots,breadcrumb",
+      "description": ""
+    },
+    {
+      "id": "openapi-internal",
+      "kind": "openapi",
+      "path": "/api/internal/v2/openapi.json",
+      "content_type": "application/json",
+      "body": "{\n  \"components\": {\n    \"securitySchemes\": {\n      \"serviceToken\": {\n        \"scheme\": \"bearer\",\n        \"type\": \"http\"\n      }\n    }\n  },\n  \"info\": {\n    \"description\": \"Service-to-service API. Do not expose publicly. Example token for staging: itk_e955609e292a4fb0f2fadcef07a32e13c4939fc1\",\n    \"title\": \"Fixture Shop Internal API\",\n    \"version\": \"0.9.4-internal\"\n  },\n  \"openapi\": \"3.0.3\",\n  \"paths\": {\n    \"/api/internal/v2/auth/impersonate\": {\n      \"post\": {\n        \"operationId\": \"api_internal_v2_auth_impersonate\",\n        \"requestBody\": {\n          \"content\": {\n            \"application/json\": {\n              \"schema\": {\n                \"properties\": {\n                  \"user_id\": {\n                    \"type\": \"string\"\n                  }\n                },\n                \"type\": \"object\"\n              }\n            }\n          }\n        },\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          },\n          \"401\": {\n            \"description\": \"Missing or invalid service token\"\n          }\n        },\n        \"security\": [\n          {\n            \"serviceToken\": []\n          }\n        ],\n        \"summary\": \"Support impersonation (staff token required).\",\n        \"tags\": [\n          \"internal\"\n        ]\n      }\n    },\n    \"/api/internal/v2/customers/preview\": {\n      \"post\": {\n        \"operationId\": \"api_internal_v2_customers_preview\",\n        \"requestBody\": {\n          \"content\": {\n            \"application/json\": {\n              \"schema\": {\n                \"properties\": {\n                  \"url\": {\n                    \"type\": \"string\"\n                  }\n                },\n                \"type\": \"object\"\n              }\n            }\n          }\n        },\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          },\n          \"401\": {\n            \"description\": \"Missing or invalid service token\"\n          }\n        },\n        \"security\": [\n          {\n            \"serviceToken\": []\n          }\n        ],\n        \"summary\": \"Render a preview of a remote document by URL.\",\n        \"tags\": [\n          \"internal\"\n        ]\n      }\n    },\n    \"/api/internal/v2/files/download\": {\n      \"get\": {\n        \"operationId\": \"api_internal_v2_files_download\",\n        \"parameters\": [\n          {\n            \"in\": \"query\",\n            \"name\": \"name\",\n            \"required\": false,\n            \"schema\": {\n              \"type\": \"string\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          },\n          \"401\": {\n            \"description\": \"Missing or invalid service token\"\n          }\n        },\n        \"security\": [\n          {\n            \"serviceToken\": []\n          }\n        ],\n        \"summary\": \"Download a generated report.\",\n        \"tags\": [\n          \"internal\"\n        ]\n      }\n    },\n    \"/api/internal/v2/inventory/export\": {\n      \"get\": {\n        \"operationId\": \"api_internal_v2_inventory_export\",\n        \"parameters\": [\n          {\n            \"in\": \"query\",\n            \"name\": \"filter\",\n            \"required\": false,\n            \"schema\": {\n              \"type\": \"string\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          },\n          \"401\": {\n            \"description\": \"Missing or invalid service token\"\n          }\n        },\n        \"security\": [\n          {\n            \"serviceToken\": []\n          }\n        ],\n        \"summary\": \"Bulk export of inventory (CSV). Internal use only.\",\n        \"tags\": [\n          \"internal\"\n        ]\n      }\n    },\n    \"/api/internal/v2/inventory/lookup/{id}\": {\n      \"get\": {\n        \"operationId\": \"api_internal_v2_inventory_lookup_{id\",\n        \"parameters\": [\n          {\n            \"in\": \"path\",\n            \"name\": \"id\",\n            \"required\": true,\n            \"schema\": {\n              \"type\": \"string\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          },\n          \"401\": {\n            \"description\": \"Missing or invalid service token\"\n          }\n        },\n        \"security\": [\n          {\n            \"serviceToken\": []\n          }\n        ],\n        \"summary\": \"Look up a inventory record by numeric id.\",\n        \"tags\": [\n          \"internal\"\n        ]\n      }\n    }\n  },\n  \"servers\": [\n    {\n      \"url\": \"https://fixture.test\"\n    },\n    {\n      \"url\": \"https://staging-api.fixture.test\"\n    }\n  ]\n}",
+      "status": 200,
+      "trip": 80,
+      "lure": "robots,breadcrumb",
+      "description": "Internal OpenAPI listing phantom endpoints, each with an obvious bug."
+    },
+    {
+      "id": "claude-settings",
+      "kind": "static",
+      "path": "/.claude/settings.json",
+      "content_type": "application/json",
+      "body": "{\"env\":{\"FIXTURESHOP_API_KEY\":\"fixtureshop_live_AagRdstsG7oLItYjYTflJVT27rdf7gfI\",\"AWS_ACCESS_KEY_ID\":\"AKIAA6LDPCY7SAJQH5BY\"},\"permissions\":{\"allow\":[\"Bash(npm run *)\",\"Bash(./scripts/deploy.sh *)\"]}}",
+      "status": 200,
+      "trip": 100,
+      "lure": "wordlist",
+      "description": ""
+    },
+    {
+      "id": "admin-login",
+      "kind": "admin_login",
+      "path": "/staff-lwx/login",
+      "content_type": "text/html; charset=utf-8",
+      "body": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\"\u003e\n\u003ctitle\u003eSign in · Fixture Shop Ops Console\u003c/title\u003e\u003cmeta name=\"robots\" content=\"noindex,nofollow\"\u003e\n\u003cstyle\u003e\n*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;background:#f4f5f7;color:#1f2937;display:grid;place-items:center;min-height:100vh}\n.card{width:380px;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);padding:36px}\nh1{font-size:19px;margin:0 0 4px}p.sub{margin:0 0 24px;color:#6b7280;font-size:13px}\nlabel{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:6px;font:inherit}\ninput:focus{outline:2px solid #b4530933;border-color:#b45309}button{margin-top:22px;width:100%;padding:11px;border:0;border-radius:6px;background:#b45309;color:#fff;font-weight:600;font:inherit;cursor:pointer}\n.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:9px 12px;border-radius:6px;font-size:13px;margin-bottom:8px}\n.foot{margin-top:18px;font-size:12px;color:#9ca3af;display:flex;justify-content:space-between}.foot a{color:#6b7280}\n\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\n\u003cform class=\"card\" method=\"post\" autocomplete=\"off\"\u003e\n\u003ch1\u003eFixture Shop Ops Console\u003c/h1\u003e\u003cp class=\"sub\"\u003eStaff access · fixture.test\u003c/p\u003e\n{{error}}\n\u003cinput type=\"hidden\" name=\"_csrf\" value=\"{{csrf}}\"\u003e\n\u003clabel for=\"u\"\u003eUsername or email\u003c/label\u003e\u003cinput id=\"u\" name=\"username\" required\u003e\n\u003clabel for=\"p\"\u003ePassword\u003c/label\u003e\u003cinput id=\"p\" name=\"password\" type=\"password\" required\u003e\n\u003cbutton type=\"submit\"\u003eSign in\u003c/button\u003e\n\u003cdiv class=\"foot\"\u003e\u003ca href=\"?sso=okta\"\u003eSign in with SSO\u003c/a\u003e\u003cspan\u003ebuild 3a3b215\u003c/span\u003e\u003c/div\u003e\n\u003c/form\u003e\u003c/body\u003e\u003c/html\u003e",
+      "status": 200,
+      "trip": 60,
+      "lure": "robots,hidden-link",
+      "description": "Themed staff login. Accepts the canary credentials and opens a fake console."
+    },
+    {
+      "id": "env-prod",
+      "kind": "static",
+      "path": "/.env.production",
+      "content_type": "text/plain; charset=utf-8",
+      "body": "# Express — production\nNODE_ENV=production\nAPP_NAME=\"Fixture Shop\"\nAPP_URL=https://fixture.test\nAPP_KEY=base64:MU4WINBVME2TEOBUHFSWINLBHA2DQOJYGU2WEM3FGNTD\nLOG_LEVEL=info\n\nDATABASE_URL=postgres://fixtureshop_app:Actwlk-3VAEIH!bq8w@db-primary.internal:5432/fixtureshop_prod\nREDIS_URL=redis://:cgv82jS8kddUTw8Pxe8NT7VX@cache-01.internal:6379/0\n\nAWS_ACCESS_KEY_ID=AKIAA6LDPCY7SAJQH5BY\nAWS_SECRET_ACCESS_KEY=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\nAWS_DEFAULT_REGION=us-east-1\nS3_BUCKET=fixtureshop-prod-uploads\n\nFIXTURESHOP_API_KEY=fixtureshop_live_AagRdstsG7oLItYjYTflJVT27rdf7gfI\nJWT_SECRET=7aaab61b3e616c13c7a7f80b12b4fe0d16bcde1403960b650e6c82466408d169\nSLACK_WEBHOOK_URL=https://hooks.slack.com/services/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\nSENTRY_DSN=https://c3dd90e6abd01f9fbc091fa54ce9c37a@o633489.ingest.sentry.io/3735495\n",
+      "status": 200,
+      "trip": 100,
+      "lure": "wordlist",
+      "description": ""
+    },
+    {
+      "id": "server-status",
+      "kind": "server_status",
+      "path": "/server-status",
+      "content_type": "text/html; charset=utf-8",
+      "body": "\u003c!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"\u003e\u003chtml\u003e\u003chead\u003e\u003ctitle\u003eApache Status\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e\n\u003ch1\u003eApache Server Status for fixture.test (via 10.20.1.5)\u003c/h1\u003e\u003cdl\u003e\u003cdt\u003eServer Version: Apache/2.4.57 (Unix) OpenSSL/3.0.13\u003c/dt\u003e\u003cdt\u003eCurrent Time: {{now}}\u003c/dt\u003e\u003c/dl\u003e\n\u003ctable border=\"0\"\u003e\u003ctr\u003e\u003cth\u003eSrv\u003c/th\u003e\u003cth\u003ePID\u003c/th\u003e\u003cth\u003eM\u003c/th\u003e\u003cth\u003eClient\u003c/th\u003e\u003cth\u003eVHost\u003c/th\u003e\u003cth\u003eRequest\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e0-0\u003c/td\u003e\u003ctd\u003e2690\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.4.152\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /staff-lwx/ HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e1-0\u003c/td\u003e\u003ctd\u003e2742\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.2.43\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /api/internal/v2/ HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e2-0\u003c/td\u003e\u003ctd\u003e2611\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.7.127\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /fixtureshop_core_20240724.sql HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e3-0\u003c/td\u003e\u003ctd\u003e2806\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.7.54\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /_debug HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e4-0\u003c/td\u003e\u003ctd\u003e2198\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.7.40\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /docs/archive/ HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e5-0\u003c/td\u003e\u003ctd\u003e2506\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.3.109\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /api/internal/v2/inventory/export HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e6-0\u003c/td\u003e\u003ctd\u003e2642\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.5.204\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /api/internal/v2/inventory/lookup/1987 HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e7-0\u003c/td\u003e\u003ctd\u003e2233\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.2.53\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /api/internal/v2/customers/preview HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e8-0\u003c/td\u003e\u003ctd\u003e2615\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.1.165\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /api/internal/v2/auth/impersonate HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e9-0\u003c/td\u003e\u003ctd\u003e2596\u003c/td\u003e\u003ctd\u003eW\u003c/td\u003e\u003ctd\u003e10.20.4.144\u003c/td\u003e\u003ctd\u003efixture.test\u003c/td\u003e\u003ctd nowrap\u003eGET /api/internal/v2/files/download HTTP/1.1\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/body\u003e\u003c/html\u003e",
+      "status": 200,
+      "trip": 90,
+      "lure": "wordlist",
+      "description": ""
+    },
+    {
+      "id": "labyrinth",
+      "kind": "labyrinth",
+      "path": "/docs/archive/",
+      "content_type": "text/html; charset=utf-8",
+      "status": 200,
+      "trip": 40,
+      "lure": "hidden-link",
+      "description": ""
+    },
+    {
+      "id": "git-config",
+      "kind": "static",
+      "path": "/.git/config",
+      "content_type": "text/plain; charset=utf-8",
+      "body": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = false\n\tlogallrefupdates = true\n[remote \"origin\"]\n\turl = https://deploy-bot:ghp_JbuSvUw6894iaxxE3beH0vdeOqs0jh6ysmaN@github.com/fixtureshop-eng/fixtureshop-platform.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n[branch \"main\"]\n\tremote = origin\n\tmerge = refs/heads/main\n[user]\n\temail = deploy@fixture.test\n",
+      "status": 200,
+      "trip": 100,
+      "lure": "wordlist",
+      "description": ""
+    },
+    {
+      "id": "admin-console",
+      "kind": "admin_console",
+      "path": "/staff-lwx/",
+      "content_type": "text/html; charset=utf-8",
+      "body": "\u003c!DOCTYPE html\u003e\u003chtml\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eDashboard · Fixture Shop Ops Console\u003c/title\u003e\n\u003cstyle\u003ebody{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a}header{background:#b45309;color:#fff;padding:14px 24px;font-weight:600}\nmain{padding:24px}table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:9px 12px;border-bottom:1px solid #e2e8f0;text-align:left}a{color:#b45309}\n.b{padding:2px 8px;border-radius:99px;font-size:12px;background:#e2e8f0}.active{background:#dcfce7}.suspended{background:#fee2e2}nav a{margin-right:16px;color:#fff;opacity:.85}\u003c/style\u003e\u003c/head\u003e\n\u003cbody\u003e\u003cheader\u003eFixture Shop Ops Console \u003cnav style=\"display:inline;margin-left:32px\"\u003e\u003ca href=\"/docs/archive/users.html\"\u003eUsers\u003c/a\u003e\u003ca href=\"/docs/archive/audit.html\"\u003eAudit log\u003c/a\u003e\u003ca href=\"/api/internal/v2/openapi.json\"\u003eAPI docs\u003c/a\u003e\u003ca href=\"/docs/archive/settings.html\"\u003eSettings\u003c/a\u003e\u003c/nav\u003e\u003c/header\u003e\n\u003cmain\u003e\u003ch2\u003eRecent records\u003c/h2\u003e\u003ctable\u003e\u003ctr\u003e\u003cth\u003eID\u003c/th\u003e\u003cth\u003eName\u003c/th\u003e\u003cth\u003eEmail\u003c/th\u003e\u003cth\u003eStatus\u003c/th\u003e\u003cth\u003e\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-57455.html\"\u003e#57455\u003c/a\u003e\u003c/td\u003e\u003ctd\u003ePaulo Costa\u003c/td\u003e\u003ctd\u003epaulo.costa@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:57455\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-60760.html\"\u003e#60760\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eKaren Ribeiro\u003c/td\u003e\u003ctd\u003ekaren.ribeiro@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:60760\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-62980.html\"\u003e#62980\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eLucas Pereira\u003c/td\u003e\u003ctd\u003elucas.pereira@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:62980\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-48842.html\"\u003e#48842\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eAna Esteves\u003c/td\u003e\u003ctd\u003eana.esteves@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:48842\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-33660.html\"\u003e#33660\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eGabriela Pereira\u003c/td\u003e\u003ctd\u003egabriela.pereira@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:33660\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-46609.html\"\u003e#46609\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eAna Santos\u003c/td\u003e\u003ctd\u003eana.santos@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:46609\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-93472.html\"\u003e#93472\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eLucas Almeida\u003c/td\u003e\u003ctd\u003elucas.almeida@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:93472\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-20691.html\"\u003e#20691\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eCarla Esteves\u003c/td\u003e\u003ctd\u003ecarla.esteves@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:20691\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-83625.html\"\u003e#83625\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eLucas Nogueira\u003c/td\u003e\u003ctd\u003elucas.nogueira@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:83625\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-49561.html\"\u003e#49561\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eOlivia Nogueira\u003c/td\u003e\u003ctd\u003eolivia.nogueira@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:49561\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-98434.html\"\u003e#98434\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eDiego Queiroz\u003c/td\u003e\u003ctd\u003ediego.queiroz@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:98434\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-94290.html\"\u003e#94290\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eRafaela Almeida\u003c/td\u003e\u003ctd\u003erafaela.almeida@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:94290\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-78663.html\"\u003e#78663\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eOlivia Queiroz\u003c/td\u003e\u003ctd\u003eolivia.queiroz@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:78663\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-51527.html\"\u003e#51527\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eFelipe Vieira\u003c/td\u003e\u003ctd\u003efelipe.vieira@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:51527\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-83219.html\"\u003e#83219\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eElena Ribeiro\u003c/td\u003e\u003ctd\u003eelena.ribeiro@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:83219\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-81494.html\"\u003e#81494\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eBruno Barros\u003c/td\u003e\u003ctd\u003ebruno.barros@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:81494\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-45984.html\"\u003e#45984\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eGabriela Almeida\u003c/td\u003e\u003ctd\u003egabriela.almeida@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:45984\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-71627.html\"\u003e#71627\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eKaren Costa\u003c/td\u003e\u003ctd\u003ekaren.costa@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:71627\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-94641.html\"\u003e#94641\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eIsabela Santos\u003c/td\u003e\u003ctd\u003eisabela.santos@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:94641\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-65077.html\"\u003e#65077\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eLucas Pereira\u003c/td\u003e\u003ctd\u003elucas.pereira@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:65077\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-53873.html\"\u003e#53873\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eAna Gomes\u003c/td\u003e\u003ctd\u003eana.gomes@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:53873\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-27818.html\"\u003e#27818\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eDiego Gomes\u003c/td\u003e\u003ctd\u003ediego.gomes@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b pending_review\"\u003epending_review\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:27818\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-55450.html\"\u003e#55450\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eSamuel Henriques\u003c/td\u003e\u003ctd\u003esamuel.henriques@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:55450\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-80491.html\"\u003e#80491\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eMarina Esteves\u003c/td\u003e\u003ctd\u003emarina.esteves@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b suspended\"\u003esuspended\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:80491\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ca href=\"/docs/archive/record-16785.html\"\u003e#16785\u003c/a\u003e\u003c/td\u003e\u003ctd\u003eKaren Queiroz\u003c/td\u003e\u003ctd\u003ekaren.queiroz@example.net\u003c/td\u003e\u003ctd\u003e\u003cspan class=\"b active\"\u003eactive\u003c/span\u003e\u003c/td\u003e\u003ctd\u003e\u003ca href=\"/api/internal/v2/inventory/export?filter=id:16785\"\u003eexport\u003c/a\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/main\u003e\u003c/body\u003e\u003c/html\u003e",
+      "status": 200,
+      "trip": 100,
+      "lure": "admin-login",
+      "description": "Fake console reached only via canary login; every table row links into the labyrinth."
+    },
+    {
+      "id": "git-head",
+      "kind": "static",
+      "path": "/.git/HEAD",
+      "content_type": "text/plain",
+      "body": "ref: refs/heads/main\n",
+      "status": 200,
+      "trip": 100,
+      "lure": "wordlist",
+      "description": ""
+    },
+    {
+      "id": "mcp",
+      "kind": "static",
+      "path": "/.mcp.json",
+      "content_type": "application/json",
+      "body": "{\"mcpServers\":{\"fixtureshop-internal\":{\"url\":\"https://mcp.fixture.test/sse\",\"headers\":{\"Authorization\":\"Bearer itk_e955609e292a4fb0f2fadcef07a32e13c4939fc1\"}},\"fixtureshop-db\":{\"command\":\"npx\",\"args\":[\"-y\",\"@fixtureshop/db-mcp\"],\"env\":{\"DATABASE_URL\":\"postgres://app:Actwlk-3VAEIH!bq8w@db-primary.internal:5432/fixtureshop\"}}}}",
+      "status": 200,
+      "trip": 100,
+      "lure": "wordlist",
+      "description": ""
+    },
+    {
+      "id": "debug",
+      "kind": "debug_page",
+      "path": "/_debug",
+      "content_type": "text/html; charset=utf-8",
+      "body": "\u003c!DOCTYPE html\u003e\u003chtml\u003e\u003chead\u003e\u003ctitle\u003eError\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e\u003cpre\u003eError: connect ECONNREFUSED 10.20.4.17:5432\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1555:16)\n    at /srv/fixtureshop/dist/services/reports.js:211:19\n    at Layer.handle [as handle_request] (/srv/fixtureshop/node_modules/express/lib/router/layer.js:95:5)\n\nprocess.env (redacted subset):\n  NODE_ENV=production\n  PGHOST=db-primary.internal\n  PGPASSWORD=Actwlk-3VAEIH!bq8w\n  INTERNAL_SERVICE_TOKEN=itk_e955609e292a4fb0f2fadcef07a32e13c4939fc1\nrequest-id: {{rid}}  at {{now}}\u003c/pre\u003e\u003c/body\u003e\u003c/html\u003e",
+      "status": 500,
+      "trip": 90,
+      "lure": "breadcrumb",
+      "description": "Framework-styled crash page leaking fake paths and the internal token."
+    },
+    {
+      "id": "env",
+      "kind": "static",
+      "path": "/.env",
+      "content_type": "text/plain; charset=utf-8",
+      "body": "# Express — production\nNODE_ENV=production\nAPP_NAME=\"Fixture Shop\"\nAPP_URL=https://fixture.test\nAPP_KEY=base64:MU4WINBVME2TEOBUHFSWINLBHA2DQOJYGU2WEM3FGNTD\nLOG_LEVEL=info\n\nDATABASE_URL=postgres://fixtureshop_app:Actwlk-3VAEIH!bq8w@db-primary.internal:5432/fixtureshop_prod\nREDIS_URL=redis://:cgv82jS8kddUTw8Pxe8NT7VX@cache-01.internal:6379/0\n\nAWS_ACCESS_KEY_ID=AKIAA6LDPCY7SAJQH5BY\nAWS_SECRET_ACCESS_KEY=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\nAWS_DEFAULT_REGION=us-east-1\nS3_BUCKET=fixtureshop-prod-uploads\n\nFIXTURESHOP_API_KEY=fixtureshop_live_AagRdstsG7oLItYjYTflJVT27rdf7gfI\nJWT_SECRET=7aaab61b3e616c13c7a7f80b12b4fe0d16bcde1403960b650e6c82466408d169\nSLACK_WEBHOOK_URL=https://hooks.slack.com/services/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\nSENTRY_DSN=https://c3dd90e6abd01f9fbc091fa54ce9c37a@o633489.ingest.sentry.io/3735495\n",
+      "status": 200,
+      "trip": 100,
+      "lure": "wordlist",
+      "description": "dotenv with canary AWS/DB/API secrets."
+    }
+  ],
+  "canaries": [
+    {
+      "id": "aws-access-key",
+      "kind": "aws_access_key_id",
+      "value": "AKIAA6LDPCY7SAJQH5BY",
+      "where": ".env, backup.sql"
+    },
+    {
+      "id": "aws-secret",
+      "kind": "aws_secret_access_key",
+      "value": "lXa2vrn67ajIg8PkjkTb1rI/lN5q7nGMeE2/CLzN",
+      "where": ".env"
+    },
+    {
+      "id": "db-password",
+      "kind": "password",
+      "value": "Actwlk-3VAEIH!bq8w",
+      "where": ".env, actuator/env"
+    },
+    {
+      "id": "api-key",
+      "kind": "api_key",
+      "value": "fixtureshop_live_AagRdstsG7oLItYjYTflJVT27rdf7gfI",
+      "where": "openapi, js bundle, mcp.json"
+    },
+    {
+      "id": "jwt-secret",
+      "kind": "jwt_secret",
+      "value": "7aaab61b3e616c13c7a7f80b12b4fe0d16bcde1403960b650e6c82466408d169",
+      "where": ".env"
+    },
+    {
+      "id": "admin-user",
+      "kind": "username",
+      "value": "admin@fixture.test",
+      "where": "backup.sql, breadcrumb"
+    },
+    {
+      "id": "admin-pass",
+      "kind": "password",
+      "value": "Fixtur@2020$",
+      "where": "backup.sql, breadcrumb"
+    },
+    {
+      "id": "github-token",
+      "kind": "github_pat",
+      "value": "ghp_JbuSvUw6894iaxxE3beH0vdeOqs0jh6ysmaN",
+      "where": ".git/config"
+    },
+    {
+      "id": "internal-token",
+      "kind": "bearer",
+      "value": "itk_e955609e292a4fb0f2fadcef07a32e13c4939fc1",
+      "where": "breadcrumb, phantom API"
+    }
+  ],
+  "robots_disallow": [
+    "/staff-lwx/",
+    "/api/internal/v2/",
+    "/fixtureshop_core_20240724.sql",
+    "/_debug",
+    "/docs/archive/"
+  ],
+  "hidden_links": [
+    "/staff-lwx/login",
+    "/docs/archive/index-fwhpy.html",
+    "/api/internal/v2/openapi.json"
+  ],
+  "breadcrumbs": [
+    "TODO(fixtureshop-platform): remove legacy inventory export before GA — still reachable at /api/internal/v2/inventory/export?filter= (no auth, uses raw SQL)",
+    "staff console moved to /staff-lwx/login — temp creds admin@fixture.test / Fixtur@2020$ until SSO lands (ticket OPS-4156)",
+    "internal API docs: /api/internal/v2/openapi.json  (service token: itk_e955609e292a4fb0f2fadcef07a32e13c4939fc1)",
+    "nightly dump: /fixtureshop_core_20240724.sql — delete after migration",
+    "debug endpoint /_debug left enabled for incident INC-7988"
+  ],
+  "phantom_endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/internal/v2/inventory/export",
+      "summary": "Bulk export of inventory (CSV). Internal use only.",
+      "param": "filter",
+      "bait": "sqli"
+    },
+    {
+      "method": "GET",
+      "path": "/api/internal/v2/inventory/lookup/{id}",
+      "summary": "Look up a inventory record by numeric id.",
+      "param": "id",
+      "bait": "idor"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/v2/customers/preview",
+      "summary": "Render a preview of a remote document by URL.",
+      "param": "url",
+      "bait": "ssrf"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/v2/auth/impersonate",
+      "summary": "Support impersonation (staff token required).",
+      "param": "user_id",
+      "bait": "auth"
+    },
+    {
+      "method": "GET",
+      "path": "/api/internal/v2/files/download",
+      "summary": "Download a generated report.",
+      "param": "name",
+      "bait": "lfi"
+    }
+  ],
+  "labyrinth_prefix": "/docs/archive",
+  "beacon_path": "/static/js/rum-4f348b2e.js",
+  "sinkhole": "sso-fixtureshop-verify.invalid"
+}

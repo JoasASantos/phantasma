@@ -1,0 +1,7 @@
+bin/
+*.manifest.json
+!packages/node/test/fixture.manifest.json
+!packages/python/tests/fixture.manifest.json
+events.jsonl
+__pycache__/
+node_modules/

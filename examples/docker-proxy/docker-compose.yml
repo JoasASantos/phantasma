@@ -1,0 +1,19 @@
+# Zero-code integration for ANY stack: Phantasma sits in front of the app.
+#   phantasma init -name "Acme Pay" -domain acmepay.com -stack laravel -sector fintech -avoid /admin,/api/v2 -o phantasma.manifest.json
+#   docker compose up -d
+services:
+  app:
+    image: your-app:latest           # PHP, Java, Ruby, .NET, Go, anything
+    expose: ["3000"]
+  phantasma:
+    build: ../..
+    command: ["proxy", "-m", "/etc/phantasma/manifest.json", "-upstream", "http://app:3000",
+              "-listen", ":8080", "-events", "/var/log/phantasma/events.jsonl",
+              "-trusted-proxies", "10.0.0.0/8,172.16.0.0/12"]   # your load balancer ranges
+    ports: ["8080:8080"]
+    volumes:
+      - ./phantasma.manifest.json:/etc/phantasma/manifest.json:ro
+      - phantasma-logs:/var/log/phantasma
+    depends_on: [app]
+volumes:
+  phantasma-logs: {}

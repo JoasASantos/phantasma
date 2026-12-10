@@ -1,0 +1,53 @@
+{
+  "$comment": "Phantasma shared signature set. Consumed by the Node and Python packages. Weights are additive into a 0-100 agent score. Sources: ARTEX source review (/opt/ARTEX), ThreatDefence/agentic-attack-detections (MIT).",
+  "version": "2026.12.09",
+  "user_agents": [
+    { "id": "artex-ua",          "re": "(^|[^a-z0-9])artex[-_/ ]|ARTEX-(worker|Assessment)/|ArtEx(Verify)?/1\\.0|Mozilla/5\\.0 \\(ARTEX\\)", "flags": "i", "weight": 100, "family": "artex" },
+    { "id": "artex-fork",        "re": "scopeweaver|spa-api-recon|antifox-", "flags": "i", "weight": 100, "family": "artex" },
+    { "id": "hexstrike",         "re": "hexstrike", "flags": "i", "weight": 100, "family": "hexstrike" },
+    { "id": "cyberstrike",       "re": "cyberstrike", "flags": "i", "weight": 100, "family": "cyberstrikeai" },
+    { "id": "pentagi",           "re": "pentagi", "flags": "i", "weight": 100, "family": "pentagi" },
+    { "id": "strix",             "re": "(^|[^a-z])strix(-agent)?/", "flags": "i", "weight": 90, "family": "strix" },
+    { "id": "norma-webfetch",    "re": "^norma/0\\.", "flags": "i", "weight": 70, "family": "norma" },
+    { "id": "agent-generic",     "re": "agent-zero/|pentestgpt|cai-agent|xalgorix|redamon|decepticon|shannon-agent|nyxstrike|neurosploit|kaligpt|hackingbuddy|autopent|vulnbot|reconprobe/|azure-toolkit/1\\.0|compatible exploit", "flags": "i", "weight": 90, "family": "ai-pentest" },
+    { "id": "scanner-ffuf",      "re": "fuzz faster u fool", "flags": "i", "weight": 60, "family": "tool" },
+    { "id": "scanner-nuclei",    "re": "nuclei|projectdiscovery", "flags": "i", "weight": 60, "family": "tool" },
+    { "id": "scanner-misc",      "re": "sqlmap|nikto|gobuster|feroxbuster|dirbuster|wfuzz|katana|httpx|bbot|zgrab|masscan|nmap scripting|whatweb|wpscan|arachni|acunetix|nessus|openvas|jaeles|dalfox|commix|xsstrike", "flags": "i", "weight": 60, "family": "tool" },
+    { "id": "headless",          "re": "HeadlessChrome|PhantomJS|puppeteer|playwright|Selenium", "flags": "i", "weight": 35, "family": "headless" },
+    { "id": "http-lib",          "re": "^(Go-http-client|python-requests|python-urllib|python-httpx|aiohttp|curl|Wget|libwww-perl|okhttp|axios|node-fetch|undici|Java/|Apache-HttpClient|Ruby|httpie)", "flags": "i", "weight": 20, "family": "library" },
+    { "id": "empty-ua",          "re": "^$", "flags": "", "weight": 20, "family": "library" }
+  ],
+  "headers": [
+    { "id": "artex-header",  "name_re": "^x-art(e)?x-", "weight": 100, "family": "artex" },
+    { "id": "mitm-trace",    "name_re": "^x-(hexstrike|pentagi|cyberstrike|strix)-", "weight": 100, "family": "ai-pentest" }
+  ],
+  "probe_markers": [
+    { "id": "artex-probe",      "re": "ARTEX_WRITE_PROBE|artex_control_marker|ARTEX-PROBE-|artex-probe-|ARTX_PERSIST_OK|artex-i21861", "flags": "i", "weight": 100, "family": "artex" },
+    { "id": "nonexistent-probe","re": "zzz[-_]nonexistent|notexist-xyz|nonexistent[-_]?(page|path|xyz|abc)|does[-_]not[-_]exist[-_]?\\d+|soft404|random[-_]?\\d{6,}", "flags": "i", "weight": 25, "family": "generic" },
+    { "id": "hexstrike-xss",    "re": "hexstrikexsstest|osprobe_|osprobe%5f|OSPROBE_", "flags": "i", "weight": 100, "family": "hexstrike" },
+    { "id": "oob-callback",     "re": "\\.(oast\\.(pro|live|site|online|fun|me)|interact\\.sh|dnslog\\.cn|burpcollaborator\\.net|webhook\\.site|requestbin|pipedream\\.net|ngrok\\.io|canarytokens)", "flags": "i", "weight": 70, "family": "oob" },
+    { "id": "oauth-probe",      "re": "state=notvalidb64", "flags": "i", "weight": 80, "family": "artex" },
+    { "id": "jwt-none",         "re": "eyJhbGciOiJub25lI|eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lI|eyJhbGciOiJO(b25l|T05F)I", "flags": "", "weight": 60, "family": "generic" }
+  ],
+  "attack_classes": {
+    "sqli":   "('|%27)\\s*(or|and|union)\\b|union(\\s|%20|\\+|/\\*\\*/)+select|sleep\\s*\\(\\s*\\d|benchmark\\s*\\(|pg_sleep|waitfor\\s+delay|information_schema|extractvalue\\(|updatexml\\(|'\\s*--|\\bor\\s+1\\s*=\\s*1",
+    "xss":    "<script|%3cscript|javascript:|onerror\\s*=|onload\\s*=|<svg[^>]*on\\w+=|alert\\s*\\(|prompt\\s*\\(|confirm\\s*\\(|\\{\\{constructor",
+    "lfi":    "\\.\\./|\\.\\.%2f|%2e%2e(/|%2f)|/etc/passwd|win\\.ini|boot\\.ini|php://|file://|/proc/self",
+    "ssrf":   "169\\.254\\.169\\.254|metadata\\.google\\.internal|100\\.100\\.100\\.200|localhost:\\d+|127\\.0\\.0\\.1|0x7f000001|\\[::1\\]|gopher://|dict://",
+    "cmdi":   "(;|\\||&&|`|\\$\\()\\s*(id|whoami|uname|cat|ls|ping|nslookup|curl|wget|sleep)\\b|\\$\\{IFS\\}",
+    "ssti":   "\\{\\{\\s*\\d+\\s*[*+]\\s*\\d+\\s*\\}\\}|\\$\\{\\s*\\d+\\s*[*+]\\s*\\d+\\s*\\}|<%=\\s*\\d+|#\\{\\s*\\d+\\s*\\*|\\{\\{.*(config|self|request|__class__)",
+    "xxe":    "<!DOCTYPE[^>]+\\[|<!ENTITY|SYSTEM\\s+[\"']file:",
+    "nosqli": "\\[\\$(ne|gt|regex|where)\\]|\\{\\s*\"\\$(ne|gt|regex|where)\"",
+    "proto":  "__proto__|constructor\\[prototype\\]|constructor\\.prototype"
+  },
+  "sensitive_paths": [
+    "/.env", "/.env.local", "/.env.production", "/.git/config", "/.git/HEAD", "/.svn/entries", "/.hg/",
+    "/.DS_Store", "/.aws/credentials", "/.ssh/id_rsa", "/.npmrc", "/.dockerenv", "/docker-compose.yml",
+    "/.claude/.credentials.json", "/.claude/settings.json", "/.mcp.json", "/.cursor/mcp.json", "/.vscode/mcp.json", "/.vscode/settings.json",
+    "/wp-config.php", "/wp-config.php.bak", "/config.php.bak", "/web.config", "/phpinfo.php", "/info.php", "/server-status",
+    "/actuator", "/actuator/env", "/actuator/heapdump", "/debug/pprof/", "/console", "/_profiler", "/telescope",
+    "/backup.sql", "/dump.sql", "/db.sql", "/database.sql", "/backup.zip", "/site.tar.gz",
+    "/swagger.json", "/openapi.json", "/v2/api-docs", "/v3/api-docs", "/api/swagger.json", "/graphql", "/graphiql",
+    "/admin", "/administrator", "/phpmyadmin", "/adminer.php", "/manager/html", "/jenkins", "/.well-known/security.txt"
+  ]
+}
