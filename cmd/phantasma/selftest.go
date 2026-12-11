@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phantasma-defense/phantasma"
+	"github.com/JoasASantos/phantasma"
 )
 
 // selftest replays a human session and an ARTEX-style agent session against

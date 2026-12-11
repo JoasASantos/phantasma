@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/phantasma-defense/phantasma"
+	"github.com/JoasASantos/phantasma"
 )
 
 const usage = `phantasma — deception layer that breaks autonomous AI pentest agents

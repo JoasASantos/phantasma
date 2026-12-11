@@ -1,3 +1,3 @@
-module github.com/phantasma-defense/phantasma
+module github.com/JoasASantos/phantasma
 
 go 1.22
